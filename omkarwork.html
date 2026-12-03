@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PCCOER ACM Student Chapter</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        /* ==================================================
+           COMMON RESET + PAGE BACKGROUND
+        ================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background: #a5f3fc;
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* ==================================================
+           1. OUR TEAM - MAIN MEMBERS (for every team)
+        ================================================== */
+
+        /* Main Section */
+        .team-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        /* "OUR TEAM" title block (only the heading) */
+        .team-section.title-only {
+            padding-bottom: 0;
+        }
+
+        /* Heading + main members of one team */
+        .team-section.team-part {
+            padding-top: 0;
+            padding-bottom: 35px;
+        }
+
+        .main-heading {
+            text-align: center;
+            color: #0b1026;
+            font-size: 32px;
+            margin-bottom: 45px;
+        }
+
+        /* One full team = main members + member slider */
+        .team-block {
+            margin-bottom: 55px;
+        }
+
+        .team-heading {
+            text-align: center;
+            color: #0b1026;
+            font-size: 25px;
+            margin-bottom: 28px;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, 190px);
+            justify-content: center;
+            gap: 25px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            width: 190px;
+            background: white;
+            border-radius: 9px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+            transition: 0.4s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Image */
+        .image-box {
+            width: 100%;
+            aspect-ratio: 1506 / 1600;
+            position: relative;
+            overflow: hidden;
+            background: #eeeeee;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            filter: grayscale(100%);
+            transition: 0.5s ease;
+        }
+
+        /* Colour on Hover */
+        .profile-card:hover .image-box img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                transparent 40%,
+                rgba(0,0,0,0.8)
+            );
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .profile-card:hover .overlay {
+            opacity: 1;
+        }
+
+        /* Social Icons */
+        .social-icons {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 13px;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: 0.4s;
+        }
+
+        .profile-card:hover .social-icons {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .social-icons a {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .linkedin {
+            background: #0A66C2;
+        }
+
+        .github {
+            background: #171717;
+        }
+
+        .message {
+            background: #20a464;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.15);
+        }
+
+        /* Name and Job */
+        .info {
+            width: 100%;
+            height: 63px;
+            padding: 10px 5px;
+            text-align: center;
+            background: white;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .info h2 {
+            color: #111827;
+            font-size: 14px;
+            line-height: 18px;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .info p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Tablet */
+        @media (max-width: 700px) {
+
+            .team-grid {
+                grid-template-columns: repeat(2, 180px);
+                gap: 18px;
+            }
+
+            .profile-card {
+                width: 180px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 420px) {
+
+            .team-section.title-only {
+                padding: 25px 10px 0;
+            }
+
+            .team-section.team-part {
+                padding: 0 10px 25px;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .profile-card {
+                width: 100%;
+            }
+
+            .info h2 {
+                font-size: 12px;
+            }
+
+            .info p {
+                font-size: 10px;
+            }
+
+            .main-heading {
+                font-size: 26px;
+            }
+
+            .team-heading {
+                font-size: 20px;
+            }
+        }
+
+        /* Touch Screen */
+        @media (hover: none) {
+
+            .overlay {
+                opacity: 1;
+            }
+
+            .social-icons {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* ==================================================
+           2. MEMBER SLIDER (below each team's main members)
+        ================================================== */
+
+        .member-slider-section {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #a5f3fc;
+        }
+
+        /* SLIDER WRAPPER */
+        .member-slider-wrapper {
+            position: relative;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* SLIDER TRACK */
+        .member-slider-track {
+            display: flex;
+            gap: 0;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        .member-slider-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* MEMBER CARD */
+        .member-slider-card {
+            flex: 0 0 20%;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            scroll-snap-align: start;
+        }
+
+        /* PHOTO */
+        .member-slider-photo {
+            width: 100%;
+            aspect-ratio: 1506 / 1600;
+            position: relative;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .member-slider-photo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.4s ease;
+        }
+
+        .member-slider-card:hover .member-slider-photo img {
+            filter: grayscale(0%);
+            transform: scale(1.04);
+        }
+
+        /* SOCIAL ICONS INSIDE PHOTO */
+        .member-slider-social {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 5px;
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,0.75)
+            );
+            opacity: 0;
+            transform: translateY(10px);
+            transition: 0.3s ease;
+        }
+
+        .member-slider-card:hover .member-slider-social {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SOCIAL LINKS */
+        .member-slider-social a {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: white;
+            color: #111;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .member-slider-social a:hover {
+            background: #0077b5;
+            color: white;
+        }
+
+        /* NAME AND POST */
+        .member-slider-info {
+            width: 100%;
+            text-align: center;
+            padding: 10px 4px;
+            background: #083344;
+        }
+
+        .member-slider-info h3 {
+            margin: 0 0 5px;
+            font-size: 16px;
+            color: white;
+        }
+
+        .member-slider-info p {
+            margin: 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* SLIDER BUTTONS */
+        .member-slider-button {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.75);
+            color: white;
+            cursor: pointer;
+        }
+
+        .member-slider-prev {
+            left: 10px;
+        }
+
+        .member-slider-next {
+            right: 10px;
+        }
+
+        /* TABLET */
+        @media (max-width: 1024px) {
+            .member-slider-card {
+                flex-basis: 25%;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .member-slider-card {
+                flex-basis: 33.333%;
+            }
+
+            .member-slider-info h3 {
+                font-size: 13px;
+            }
+
+            .member-slider-info p {
+                font-size: 11px;
+            }
+
+            .member-slider-button {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 350px) {
+            .member-slider-card {
+                flex-basis: 50%;
+            }
+        }
+
+        /* TOUCH DEVICES */
+        @media (hover: none) {
+            .member-slider-photo img {
+                filter: grayscale(0%);
+            }
+
+            .member-slider-social {
+                opacity: 1;
+                transform: none;
+                padding: 8px 4px;
+            }
+        }
+
+
+        /* ==================================================
+           3. BLOGS (BOTTOM)
+        ================================================== */
+
+        .blog-section {
+            width: 100%;
+            padding: 60px 5%;
+            background: #a5f3fc;
+            font-family: Arial, sans-serif;
+        }
+
+        /* SECTION HEADING */
+
+        .blog-heading {
+            max-width: 1250px;
+            margin: 0 auto 35px;
+        }
+
+        .blog-heading span {
+            color: #087e9c;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .blog-heading h2 {
+            color: #123047;
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .blog-heading p {
+            color: #426778;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* BLOG GRID */
+
+        .blog-grid {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* BLOG CARD */
+
+        .blog-card {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(8,126,156,0.12);
+            transition: 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(8,85,110,0.13);
+        }
+
+        /* IMAGE */
+
+        .card-image {
+            width: 100%;
+            height: 215px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.5s;
+        }
+
+        .blog-card:hover .card-image img {
+            transform: scale(1.06);
+        }
+
+        /* CONTENT */
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card-category {
+            display: inline-block;
+            color: #087e9c;
+            background: #cffafe;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .card-content h3 {
+            color: #123047;
+            font-size: 19px;
+            line-height: 1.5;
+            margin: 15px 0 10px;
+        }
+
+        .card-content p {
+            color: #71818b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* AUTHOR + DATE */
+
+        .card-bottom {
+            border-top: 1px solid #edf2f4;
+            margin-top: 20px;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .blog-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .blog-info strong {
+            color: #164e63;
+            font-size: 12px;
+        }
+
+        .blog-info span {
+            color: #8496a1;
+            font-size: 11px;
+        }
+
+        .read-more {
+            color: #087e9c;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .read-more:hover {
+            color: #075985;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 950px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            .blog-section {
+                padding: 40px 15px;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .blog-heading h2 {
+                font-size: 29px;
+            }
+
+            .card-image {
+                height: 220px;
+            }
+
+            .card-content {
+                padding: 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==================================================
+         OUR TEAM TITLE
+    =================================================== -->
+
+    <section class="team-section title-only">
+
+        <h1 class="main-heading">OUR TEAM</h1>
+
+    </section>
+
+
+    <!-- ==================================================
+         ALL TEAMS
+         Each team is built in this order (see script below):
+           1. Team heading + main members (chairman, head, etc.)
+           2. Member slider slot for that team
+         Then the next team repeats the same pattern.
+    =================================================== -->
+
+    <div id="teams-container"></div>
+
+
+    <!-- ==================================================
+         BLOGS (BOTTOM)
+    =================================================== -->
+
+    <section class="blog-section">
+
+        <!-- HEADING -->
+
+        <div class="blog-heading">
+            <span>PCCOER ACM STUDENT CHAPTER</span>
+
+            <h2>Latest Articles</h2>
+
+            <p>
+                Explore technology, innovation, research and
+                knowledge shared by our student community.
+            </p>
+        </div>
+
+        <!-- FOUR BLOG CARDS -->
+
+        <div class="blog-grid">
+
+            <!-- BLOG 1 -->
+
+            <article class="blog-card">
+
+                <div class="card-image">
+                    <img src="ai.jpg"
+                    alt="Artificial Intelligence">
+                </div>
+
+                <div class="card-content">
+
+                    <span class="card-category">
+                        Artificial Intelligence
+                    </span>
+
+                    <h3>Exploring the Future of Artificial Intelligence</h3>
+
+                    <p>
+                        Discover how artificial intelligence is
+                        transforming education, technology and
+                        the future of computing.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="blog-info">
+                            <strong>By Omkar Gunjal</strong>
+                            <span>03 December 2026</span>
+                        </div>
+
+                        <a href="blogs/blog1.html" class="read-more">
+                            Read More →
+                        </a>
+
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- BLOG 2 -->
+
+            <article class="blog-card">
+
+                <div class="card-image">
+                    <img src="images/blog2.jpg"
+                    alt="Web Development">
+                </div>
+
+                <div class="card-content">
+
+                    <span class="card-category">
+                        Web Development
+                    </span>
+
+                    <h3>Building Modern and Responsive Websites</h3>
+
+                    <p>
+                        Learn how HTML, CSS and JavaScript
+                        work together to build modern websites
+                        for different devices.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="blog-info">
+                            <strong>By Yashashree Gunjal</strong>
+                            <span>28 November 2026</span>
+                        </div>
+
+                        <a href="blogs/blog2.html" class="read-more">
+                            Read More →
+                        </a>
+
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- BLOG 3 -->
+
+            <article class="blog-card">
+
+                <div class="card-image">
+                    <img src="images/blog3.jpg"
+                    alt="Cybersecurity">
+                </div>
+
+                <div class="card-content">
+
+                    <span class="card-category">
+                        Cybersecurity
+                    </span>
+
+                    <h3>Understanding the World of Cybersecurity</h3>
+
+                    <p>
+                        Explore online security, data protection
+                        and the importance of cybersecurity
+                        in the digital world.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="blog-info">
+                            <strong>By Pranjal Gupta</strong>
+                            <span>20 November 2026</span>
+                        </div>
+
+                        <a href="blogs/blog3.html" class="read-more">
+                            Read More →
+                        </a>
+
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- BLOG 4 -->
+
+            <article class="blog-card">
+
+                <div class="card-image">
+                    <img src="images/blog4.jpg"
+                    alt="Programming">
+                </div>
+
+                <div class="card-content">
+
+                    <span class="card-category">
+                        Programming
+                    </span>
+
+                    <h3>Why Programming Is Important for Students</h3>
+
+                    <p>
+                        Understand how programming improves
+                        logical thinking, creativity and
+                        problem-solving abilities.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="blog-info">
+                            <strong>By Rudransh Gupta</strong>
+                            <span>15 November 2026</span>
+                        </div>
+
+                        <a href="blogs/blog4.html" class="read-more">
+                            Read More →
+                        </a>
+
+                    </div>
+
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <script>
+    (function () {
+
+        /* Default social links used for every slider member
+           (add linkedin / github / email inside a member to override) */
+
+        const defaultLinks = {
+            linkedin: "https://www.linkedin.com/",
+            github: "https://github.com/",
+            email: "mailto:yourmail@example.com"
+        };
+
+
+        /* ==================================================
+           TEAMS
+           members = main members shown in the grid
+           slider  = members shown in the slide below them
+           Add more members to any "slider" list to fill the slide.
+        ================================================== */
+
+        const teams = [
+
+            {
+                title: "Chapter Chairperson",
+                members: [
+                    { name: "Rahul Sharma", post: "Chairperson", photo: "image.jpg" },
+                    { name: "Priya Patil", post: "Vice Chairperson", photo: "images/priya.jpg" },
+                    { name: "Amit Kumar", post: "Secretary", photo: "images/amit.jpg" },
+                    { name: "Sneha Joshi", post: "Treasurer", photo: "images/sneha.jpg" }
+                ],
+                slider: [
+                    { name: "Rahul Sharma", post: "Chapter Chairperson", photo: "image.jpg" },
+                    { name: "Priya Patil", post: "Chapter Chairperson", photo: "images/priya.jpg" },
+                    { name: "Amit Kumar", post: "Chapter Chairperson", photo: "images/amit.jpg" },
+                    { name: "Sneha Joshi", post: "Chapter Chairperson", photo: "images/sneha.jpg" }
+                    // Add more members here.
+                ]
+            },
+
+            {
+                title: "Administrator Team",
+                members: [
+                    { name: "Akash Verma", post: "Administrator", photo: "images/akash.jpg" },
+                    { name: "Neha Singh", post: "Co-Administrator", photo: "images/neha.jpg" },
+                    { name: "Rohan Patil", post: "Coordinator", photo: "images/rohan.jpg" },
+                    { name: "Pooja More", post: "Management", photo: "images/pooja.jpg" }
+                ],
+                slider: [
+                    { name: "Akash Verma", post: "Administrator Team", photo: "images/akash.jpg" },
+                    { name: "Neha Singh", post: "Administrator Team", photo: "images/neha.jpg" },
+                    { name: "Rohan Patil", post: "Administrator Team", photo: "images/rohan.jpg" },
+                    { name: "Pooja More", post: "Administrator Team", photo: "images/pooja.jpg" }
+                    // Add more members here.
+                ]
+            },
+
+            {
+                title: "Technical Team",
+                members: [
+                    { name: "Aditya Deshmukh", post: "Technical Head", photo: "images/aditya.jpg" },
+                    { name: "Karan Shah", post: "Developer", photo: "images/karan.jpg" },
+                    { name: "Riya Gupta", post: "Technical Member", photo: "images/riya.jpg" },
+                    { name: "Sahil Pawar", post: "Technical Member", photo: "images/sahil.jpg" },
+                    { name: "Aarav Kulkarni", post: "Technical Member", photo: "images/aarav.jpg" }
+                ],
+                slider: [
+                    { name: "Aditya Deshmukh", post: "Technical Team", photo: "images/aditya.jpg" },
+                    { name: "Karan Shah", post: "Technical Team", photo: "images/karan.jpg" },
+                    { name: "Riya Gupta", post: "Technical Team", photo: "images/riya.jpg" },
+                    { name: "Sahil Pawar", post: "Technical Team", photo: "images/sahil.jpg" },
+                    { name: "Aarav Kulkarni", post: "Technical Team", photo: "images/aarav.jpg" }
+                    // Add more members here.
+                ]
+            },
+
+            {
+                title: "Web Team",
+                members: [
+                    { name: "Omkar Gunjal Patil", post: "Web Head", photo: "images/omkar.jpg" },
+                    { name: "Yashashree Gunjal", post: "Web Developer", photo: "images/yashashree.jpg" },
+                    { name: "Pranjal Gupta", post: "Frontend Developer", photo: "images/pranjal.jpg" },
+                    { name: "Rudransh Gupta", post: "Backend Developer", photo: "images/rudransh.jpg" },
+                    { name: "Sahil Patil", post: "Web Developer", photo: "images/sahil.jpg" }
+                ],
+                slider: [
+                    { name: "Omkar Gunjal", post: "Web Team", photo: "image.jpg" },
+                    { name: "Yashashree Gunjal", post: "Web Team", photo: "images/yashashree.jpg" },
+                    { name: "Pranjal Gupta", post: "Web Team", photo: "images/pranjal.jpg" },
+                    { name: "Rudransh Gupta", post: "Web Team", photo: "images/rudransh.jpg" },
+                    { name: "Sahil Patil", post: "Web Team", photo: "images/sahil.jpg" }
+                    // Add more members here.
+                ]
+            },
+
+            {
+                title: "Promotion Team",
+                members: [
+                    { name: "Siddhant More", post: "Promotion Head", photo: "images/siddhant.jpg" },
+                    { name: "Anjali Patil", post: "Social Media Manager", photo: "images/anjali.jpg" },
+                    { name: "Varun Shah", post: "Promotion Member", photo: "images/varun.jpg" },
+                    { name: "Kavya Joshi", post: "Promotion Member", photo: "images/kavya.jpg" }
+                ],
+                slider: [
+                    { name: "Siddhant More", post: "Promotion Team", photo: "images/siddhant.jpg" },
+                    { name: "Anjali Patil", post: "Promotion Team", photo: "images/anjali.jpg" },
+                    { name: "Varun Shah", post: "Promotion Team", photo: "images/varun.jpg" },
+                    { name: "Kavya Joshi", post: "Promotion Team", photo: "images/kavya.jpg" }
+                    // Add more members here.
+                ]
+            },
+
+            {
+                title: "Design Team",
+                members: [
+                    { name: "Aarav Kulkarni", post: "Design Head", photo: "images/aarav.jpg" },
+                    { name: "Isha Sharma", post: "Graphic Designer", photo: "images/isha.jpg" },
+                    { name: "Manav Gupta", post: "UI Designer", photo: "images/manav.jpg" },
+                    { name: "Sana Khan", post: "Design Member", photo: "images/sana.jpg" }
+                ],
+                slider: [
+                    { name: "Aarav Kulkarni", post: "Design Team", photo: "images/aarav.jpg" },
+                    { name: "Isha Sharma", post: "Design Team", photo: "images/isha.jpg" },
+                    { name: "Manav Gupta", post: "Design Team", photo: "images/manav.jpg" },
+                    { name: "Sana Khan", post: "Design Team", photo: "images/sana.jpg" }
+                    // Add more members here.
+                ]
+            }
+
+        ];
+
+
+        /* ==================================================
+           DISPLAY TEAMS
+           For every team:  main members  ->  member slider
+        ================================================== */
+
+        const container = document.getElementById("teams-container");
+
+        teams.forEach(team => {
+
+            const teamBlock = document.createElement("div");
+            teamBlock.className = "team-block";
+
+            teamBlock.innerHTML = `
+
+                <!-- MAIN MEMBERS -->
+
+                <section class="team-section team-part">
+
+                    <h2 class="team-heading">${team.title}</h2>
+
+                    <div class="team-grid">
+
+                        ${team.members.map(member => `
+
+                            <div class="profile-card">
+
+                                <div class="image-box">
+
+                                    <img
+                                    src="${member.photo}"
+                                    alt="${member.name}"
+                                    loading="lazy"
+                                    onerror="this.onerror=null; this.src='images/default.jpg';">
+
+                                    <div class="overlay"></div>
+
+                                    <div class="social-icons">
+
+                                        <a href="https://linkedin.com/in/yourusername"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="linkedin"
+                                        aria-label="LinkedIn">
+
+                                            <i class="fab fa-linkedin-in"></i>
+
+                                        </a>
+
+                                        <a href="https://github.com/yourusername"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="github"
+                                        aria-label="GitHub">
+
+                                            <i class="fab fa-github"></i>
+
+                                        </a>
+
+                                        <a href="mailto:yourmail@example.com"
+                                        class="message"
+                                        aria-label="Email">
+
+                                            <i class="fas fa-comment"></i>
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="info">
+
+                                    <h2>${member.name}</h2>
+
+                                    <p>${member.post}</p>
+
+                                </div>
+
+                            </div>
+
+                        `).join("")}
+
+                    </div>
+
+                </section>
+
+                <!-- MEMBER SLIDER (BELOW THE MAIN MEMBERS) -->
+
+                <section class="member-slider-section">
+
+                    <div class="member-slider-wrapper">
+
+                        <button class="member-slider-button member-slider-prev"
+                                aria-label="Previous members">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <div class="member-slider-track">
+                        </div>
+
+                        <button class="member-slider-button member-slider-next"
+                                aria-label="Next members">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </section>
+
+            `;
+
+            /* CREATE SLIDER MEMBER CARDS FOR THIS TEAM */
+
+            const slider = teamBlock.querySelector(".member-slider-track");
+
+            team.slider.forEach(item => {
+
+                const member = Object.assign({}, defaultLinks, item);
+
+                const card = document.createElement("div");
+                card.className = "member-slider-card";
+
+                card.innerHTML = `
+                    <div class="member-slider-photo">
+
+                        <img src="${member.photo}"
+                             alt="${member.name}"
+                             loading="lazy">
+
+                        <div class="member-slider-social">
+
+                            <a href="${member.linkedin}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+
+                            <a href="${member.github}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+
+                            <a href="${member.email}" aria-label="Email">
+                                <i class="fa-solid fa-envelope"></i>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <div class="member-slider-info">
+                        <h3>${member.name}</h3>
+                        <p>${member.post}</p>
+                    </div>
+                `;
+
+                slider.appendChild(card);
+
+            });
+
+            /* NEXT BUTTON */
+            teamBlock.querySelector(".member-slider-next")
+            .addEventListener("click", () => {
+                slider.scrollBy({
+                    left: slider.clientWidth * 0.8,
+                    behavior: "smooth"
+                });
+            });
+
+            /* PREVIOUS BUTTON */
+            teamBlock.querySelector(".member-slider-prev")
+            .addEventListener("click", () => {
+                slider.scrollBy({
+                    left: -slider.clientWidth * 0.8,
+                    behavior: "smooth"
+                });
+            });
+
+            container.appendChild(teamBlock);
+
+        });
+
+    })();
+    </script>
+
+</body>
+</html>
