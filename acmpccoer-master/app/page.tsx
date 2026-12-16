@@ -1,9 +1,18 @@
-import Image from "next/image";
+import { AchievementsSection } from "@/components/home/achievements-section";
+import { EventsSection } from "@/components/home/events-section";
+import { HistoryTimeline } from "@/components/home/history-timeline";
+import { SiteFooter } from "@/components/home/site-footer";
+import "./home-sections.css";
 
 export default function Home() {
   return (
-    <div className="text-red-600 text-7xl">
-      <h1>Welcome to the Home Page</h1>
-    </div>
+    <>
+      <div id="top" className="overflow-hidden">
+        <AchievementsSection />
+        <EventsSection />
+        <HistoryTimeline />
+      </div>
+      <SiteFooter />
+    </>
   );
 }
